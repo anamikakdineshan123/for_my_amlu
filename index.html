@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Endless love from me | is that you craving for?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --black: #050304;
+    --dark: #100509;
+    --wine: #31000d;
+    --red: #80001e;
+    --crimson: #bb123c;
+    --rose: #df8da4;
+    --cream: #e9d8dc;
+    --muted: #947580;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(110,0,30,0.18),
+            transparent 65%
+        );
+}
+
+button {
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    color: var(--crimson);
+    opacity: 0;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.6;
+    }
+
+    80% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 20px;
+
+    position: relative;
+    z-index: 2;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-title {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 6px;
+    color: var(--crimson);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 10vw, 90px);
+    letter-spacing: 4px;
+    line-height: 1.15;
+}
+
+h1 span {
+    color: var(--crimson);
+    font-style: italic;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.glow {
+    text-shadow: 0 0 25px rgba(180,0,40,0.6);
+}
+
+.btn {
+    border: 1px solid #6b1028;
+    background: rgba(35,0,10,0.7);
+    color: var(--cream);
+
+    padding: 16px 38px;
+    margin-top: 35px;
+
+    font-size: 17px;
+    letter-spacing: 2px;
+
+    transition: 0.5s;
+}
+
+.btn:hover {
+    background: #700020;
+    box-shadow: 0 0 30px rgba(180,0,40,0.4);
+    transform: translateY(-3px);
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #49303a;
+}
+
+.card {
+    width: min(100%, 450px);
+    background: rgba(14,5,9,0.88);
+    border: 1px solid #3c101e;
+    padding: 40px 25px;
+
+    box-shadow:
+        0 0 50px rgba(90,0,20,0.12),
+        inset 0 0 30px rgba(50,0,15,0.12);
+}
+
+.card h2 {
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.options button {
+    background: transparent;
+    border: 1px solid #3d1725;
+    color: var(--cream);
+    padding: 14px;
+    font-size: 21px;
+    transition: 0.4s;
+}
+
+.options button:hover {
+    background: #4b0017;
+    border-color: var(--crimson);
+}
+
+#quizMessage {
+    min-height: 30px;
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--rose);
+}
+
+.rose {
+    font-size: 65px;
+    color: var(--crimson);
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 25px #60001c);
+    animation: rosePulse 3s infinite;
+}
+
+@keyframes rosePulse {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 230px;
+    height: 155px;
+
+    background: linear-gradient(
+        145deg,
+        #25000c,
+        #120007
+    );
+
+    border: 1px solid #66001b;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 45px auto;
+
+    box-shadow: 0 0 50px rgba(100,0,25,0.3);
+
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 70px rgba(150,0,40,0.4);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        transparent 49%,
+        #460014 50%,
+        transparent 51%
+    );
+}
+
+.seal {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    background: #8d0029;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+    color: #e8b5c4;
+
+    position: relative;
+    z-index: 2;
+
+    box-shadow: 0 0 25px #4b0017;
+}
+
+.tap {
+    color: #805663;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+
+    width: min(100%, 540px);
+
+    padding: 45px 30px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(50,0,15,0.4),
+            #080406 75%
+        );
+
+    border: 1px solid #4b1325;
+
+    box-shadow: 0 0 60px rgba(90,0,25,0.15);
+
+    text-align: left;
+}
+
+.letter.show {
+    display: block;
+    animation: letterReveal 2s ease;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.letter-body {
+    font-size: 22px;
+    line-height: 1.9;
+    color: #d8c0c8;
+    white-space: pre-line;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: var(--rose);
+    text-align: right;
+    margin-top: 30px;
+}
+
+/* FINAL PAGE */
+
+.final-heart {
+    font-size: 75px;
+    color: #a00030;
+    filter: drop-shadow(0 0 25px #700020);
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+    }
+}
+
+.final-text {
+    max-width: 480px;
+    font-size: 25px;
+    line-height: 1.9;
+    color: #c4a4b1;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+#finalReveal {
+    display: none;
+    animation: fadeIn 2s ease;
+}
+
+#finalReveal p {
+    font-family: 'Great Vibes', cursive;
+    color: var(--rose);
+    font-size: 42px;
+    margin-top: 25px;
+}
+
+@media(max-width:480px) {
+
+    .letter {
+        padding: 30px 22px;
+    }
+
+    .letter-body {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 20px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+
+<!-- PAGE 1 : CINEMATIC INTRO -->
+
+<section class="page active" id="page1">
+
+    <div class="small-title">
+        A little one made for you
+    </div>
+
+    <h1 class="glow">
+        YOU<span>and your ME(Mommy)</span>
+    </h1>
+
+    <p class="subtitle">
+        Inn nte my**nte birthdayy<br>
+        Ppo inne thanne gift ayi tharan thonnaa<br>
+        Nthylum korch karyngl parayan ndd!!
+    </p>
+
+    <button class="btn" onclick="goToPage(2)">
+        Enter my lustfull and lovefull world(only for you)♥
+    </button>
+
+    <div class="footer">
+        A LITTLE LETTER· JUST FOR YOU
+    </div>
+
+</section>
+
+
+<!-- PAGE 2 : SECRET QUIZ -->
+
+<section class="page" id="page2">
+
+    <div class="small-title">
+        Before you enter
+    </div>
+
+    <div class="card">
+
+        <div class="rose">🥀</div>
+
+        <h2>
+            Do you really<br>
+            know me?
+        </h2>
+
+        <p>
+            One little question.<br>
+            One little secret.
+        </p>
+
+        <p style="margin-top:25px;color:#d7a5b7">
+            Which day in 2027 that I'm waiting for?
+        </p>
+
+        <div class="options">
+
+            <button onclick="checkAnswer('Jan 4')">
+                Jan 4
+            </button>
+
+            <button onclick="checkAnswer('Feb 14')">
+                Feb 14
+            </button>
+
+            <button onclick="checkAnswer('july 9')">
+                July 9
+            </button>
+
+            <button onclick="checkAnswer('Mar 6')">
+                Mar 6
+            </button>
+
+        </div>
+
+        <div id="quizMessage"></div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 3 : LETTER -->
+
+<section class="page" id="page3">
+
+    <div class="small-title">
+        Something I never said
+    </div>
+
+    <h1 style="font-size:clamp(35px,8vw,65px)">
+        My words.<br>
+        <span>Your heart.</span>
+    </h1>
+
+    <p class="subtitle">
+        A little letter, written only for you.
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+
+        <div class="seal">♥</div>
+
+    </div>
+
+    <p class="tap" id="tapText">
+        CLICK THE SEAL TO OPEN
+    </p>
+
+    <div class="letter" id="letter">
+
+        <div class="letter-heading">
+            To My Amluuu...
+        </div>
+
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="signature">
+            Enn Amlinte swnthm ku***veriyathi🖤
+        </div>
+
+        <div style="text-align:center">
+
+            <button class="btn" onclick="goToPage(4)">
+                Ithonn thott onn thaazhekk scrolleyy!<br>
+                Eppzhum amlinod parayan llathaah!
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 4 : FINAL REVEAL -->
+
+<section class="page" id="page4">
+
+    <div class="small-title">
+        A little piece of my heart and body!
+    </div>
+
+    <div class="final-heart">♥</div>
+
+    <h1 style="font-size:clamp(40px,9vw,75px)">
+        It's always<br>
+        <span>You.</span>
+    </h1>
+
+    <p class="final-text">
+
+        Ee lokath ethra bangi olla karyngal ndengilum,
+        enikk ettom special aayitt thonnyeth
+        aml nte lyfil llathaah.
+
+        Nammude story perfect aavanam nnonnum lya...
+
+        But ath beautiful aayirikkanam.
+        With you. Always.
+        HAPPY BIRTHDAY TO YOU MY DADDYYYY
+
+    </p>
+
+    <button class="btn" onclick="revealFinal()">
+        Oru karym koode (onnude scroll pls)♥
+    </button>
+
+    <div id="finalReveal">
+
+        <p>
+            My body is waiting for you!!
+        </p>
+
+        <div style="font-size:18px;color:#96717e;margin-top:20px">
+
+            If i am a world.
+
+            <br><br>
+
+            You are the only one allowed to explore in this sexy world..<br>
+            It's only yours.
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+    Herndhim · We are in our world babe!
+    </div>
+
+</section>
+
+
+<script>
+
+// FLOATING HEARTS & ROSE PETALS
+
+const particleBox = document.getElementById("particles");
+
+for(let i = 0; i < 35; i++){
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+
+    p.innerHTML = Math.random() > 0.5 ? "♥" : "✦";
+
+    p.style.left = Math.random() * 100 + "%";
+
+    p.style.animationDuration =
+        (10 + Math.random() * 18) + "s";
+
+    p.style.animationDelay =
+        Math.random() * 20 + "s";
+
+    p.style.fontSize =
+        (8 + Math.random() * 14) + "px";
+
+    particleBox.appendChild(p);
+
+}
+
+
+// PAGE NAVIGATION
+
+function goToPage(number){
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    document.getElementById("page" + number)
+    .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// SECRET QUIZ
+
+function checkAnswer(answer){
+
+    const msg = document.getElementById("quizMessage");
+
+    if(answer === "Mar 6"){
+
+        msg.innerHTML = "Appo ariya lehh daddyyyhh♥";
+
+        setTimeout(() => {
+
+            goToPage(3);
+
+        }, 1300);
+
+    } else {
+
+        msg.innerHTML = "Hehe... try again, my love. 🥀";
+
+    }
+
+}
+
+
+// LOVE LETTER
+
+const loveLetter = `Amline ink ethratholam ishtta nn amlin already ariyaa,
+pinne njn ath munb paranjittum ndd.Ppo njn parayan ponath korch athikm different aan.
+
+Ppo njn ith typeyyina ee tym ndalloo amline aloikkumboo ink vayil vellam vara.
+Amline onn thinnan kittan kothikka myreh..
+
+Aml ppo vijarikkum "Ay nthokky ee penn eee birthday ayit parayin nn"..
+Nte kayyil vallye gift onnulyngilum onn ndd..Nte shareeram..Aml eppzhum nokki vellm erkkina nte shareeram!
+
+Eeee parayina shareeram ppo amline kurich aloikkumbo oro responce thara..Vayelnn vellm vara,poorilnn olikkaa,mel romanjam vara..
+
+Ngnekky logath oralkk orale addict akkan pattuoo?
+Amlin pattum inne oraale mutt kuthhich amlinte munnil iruthan..pinne ntha aml cheyyippikka nn ariyalo..
+
+Nte naya aayi varuo aml ppooo..Njn parayinathokky anserikkuoo..Nte shareerathile vellm mothm kudich vattikkuoo..
+Myrr kothikkin njnnnnnnnn!!!!!!!!
+
+Amline koode lla date moments..I really miss them!!(iykyk)
+
+Aaaa nmmde date kainj amline vitt veettil varan sngdm ndengilumm myrrr aml thanna sugm nte shareerathilnn poyindavilya!
+
+Sexual aaya oru letter aan ppo ink tharan thonnyee..karanam aaaa oru divsm kaathirikkina oru myrathi aan njn ppoo...
+
+You only have the beautiful and sexy way
+of making my heart feel restless
+and peaceful at the same time.
+
+And if there's one thing I want you to remember,
+it's this...
+
+You are not just someone I love.
+
+You're someone I keep choosing,
+in every little moment,
+every day.
+
+Pinne nte kaamaveriyann 
+Happy birthdayyyyyyyyhhhhhh......Muahhhhhhhh`;
+
+
+// OPEN ENVELOPE & TYPE LETTER
+
+function openLetter(){
+
+    document.getElementById("envelope").style.display = "none";
+
+    document.getElementById("tapText").style.display = "none";
+
+    const letter = document.getElementById("letter");
+
+    letter.classList.add("show");
+
+    const textElement = document.getElementById("letterBody");
+
+    textElement.innerHTML = "";
+
+    let i = 0;
+
+    function typeLetter(){
+
+        if(i < loveLetter.length){
+
+            textElement.innerHTML +=
+                loveLetter.charAt(i) === "\n"
+                ? "<br>"
+                : loveLetter.charAt(i);
+
+            i++;
+
+            setTimeout(typeLetter, 32);
+
+        }
+
+    }
+
+    typeLetter();
+
+}
+
+
+// FINAL REVEAL
+
+function revealFinal(){
+
+    document.getElementById("finalReveal")
+    .style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
+
